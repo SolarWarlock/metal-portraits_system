@@ -17,6 +17,7 @@ class AiPromptBuilderTest {
         assertThat(AiPromptBuilder.COMPACT_OUTPUT_SCHEMA).doesNotContain("\"status\"")
         assertThat(AiPromptBuilder.COMPACT_OUTPUT_SCHEMA).doesNotContain("\"discount\"")
         assertThat(AiPromptBuilder.COMPACT_OUTPUT_SCHEMA).doesNotContain("\n")
+        assertThat(systemPrompt).contains("строго на русском языке")
     }
 
     @Test

@@ -2,7 +2,7 @@
 
 Бэкенд для **Aura CRM** обслуживает мастерскую металлических портретов. Он ведет заказы от первого сообщения клиента до получения посылки, считает 5 отчетов по продажам и разбирает сырой текст из чатов через языковую модель.
 
-Стек собран вокруг **Kotlin 2.0.21**, **Java 21** и **Spring Boot 3.4.5**. Данные лежат в **PostgreSQL 16**, миграциями управляет **Flyway**, код проверяет **Detekt 1.23.8**.
+Стек собран вокруг **Kotlin 2.0.21**, **Java 21** и **Spring Boot 3.4.5**. Данные лежат в **PostgreSQL 16**, миграциями управляет **Flyway**, код проверяет **Detekt 1.23.8**. Веб-интерфейс в папке `frontend/` написан на **React 18**, **TypeScript**, **Vite** и **Tailwind CSS**.
 
 ## Заказы и защита от гонок
 
@@ -87,6 +87,7 @@ docker compose down -v
 | Переменная | По умолчанию | Описание |
 |---|---|---|
 | `PORT` | `8000` | Порт HTTP-сервера |
+| `FRONTEND_PORT` | `3000` | Внешний порт фронтенда в `docker-compose.yml` |
 | `DB_PORT` | `5432` | Внешний порт PostgreSQL в `docker-compose.yml` |
 | `DATABASE_URL` | `postgresql://crm:crm@localhost:5432/crm` | URI PostgreSQL (парсится нативно в JDBC) |
 | `CORS_ORIGINS` | `http://localhost:3000,http://localhost:5173` | Разрешённые origin через запятую |
@@ -108,3 +109,9 @@ docker compose down -v
 | `PATCH` | `/api/orders/{order_id}/status` | Смена статуса заказа с записью в историю |
 | `GET` | `/api/analytics/summary` | Сводка по 5 аналитическим отчётам |
 | `POST` | `/api/ai/parse` | Разбор текстового сообщения клиента через LLM |
+
+## Деплой (Neon + Render + Vercel)
+
+1. Создайте базу в **Neon** (PostgreSQL 16) и скопируйте строку подключения вида `postgresql://...?sslmode=require` в `DATABASE_URL`.
+2. Подключите репозиторий к **Render** через [render.yaml](./render.yaml) и задайте секреты `DATABASE_URL`, `CORS_ORIGINS` (домен фронтенда на Vercel) и `LLM_API_KEY`.
+3. Подключите тот же репозиторий к **Vercel**, укажите Root Directory `frontend` и переменную `VITE_API_BASE=https://<render-service>.onrender.com/api`.
